@@ -9,7 +9,7 @@
   ```
 
 - Reviewed the HTML, client-side scripts, rendering and local storage paths, JSON backup flow, optional PBKDF2/AES-GCM vault and external navigations. The candidate contains inline CSS and JavaScript, compressed Bible and lexical data, an embedded WebP, and inline icons. The visible source uses system font stacks and names no bundled font or external runtime library. Provenance for the embedded artwork and icon sources still needs confirmation.
-- Headless Chrome on macOS opened `file://` in an offline context and rendered a passage with zero HTTP requests. The checkout and email links within the candidate were outside this offline test. The Linkers page advertises a free future release and the file remains outside `public/` and Git.
+- Headless Chrome on macOS opened `file://` in an offline context, rendered two editions in parallel, opened a word-lookup dialog, and preserved a synthetic note across reload with zero HTTP requests. The checkout and email links within the candidate were outside this offline test. The Linkers page advertises a free future release and the file remains outside `public/` and Git.
 - The candidate identifies Good Mind Society as credited software owner. The proposed individual developer credit remains unverified in the candidate and site source.
 
 ## Content clearance
@@ -28,6 +28,7 @@
 ## Release blockers and unverified tests
 
 - The plaintext import path can update notes before a later bookmarks or comments write fails. The vault can race across tabs because its comparison and write are separate. Validate record schemas consistently on import and unlock, and test atomic persistence, corrupted inputs, repeated imports, vault locking and concurrent saves.
+- The candidate’s embedded download link targets a separate `New-Testament.html` and offers it as version 1.3. Remove or update that stale link before releasing version 1.4.
 - Speech selection lowercases installed voice language tags and compares them with mixed-case locale strings. Normalize both before comparison and test with installed local voices. Speech playback was not part of the offline test.
 - Finish a four-language and full book/lexicon regression run. Verify Safari, Edge, Windows and mobile storage and offline compatibility before listing them as supported.
 - Check the candidate’s own contact and donation references with the owner before publication. The main site retains the existing Stripe destination, and this review did not endorse any different destination in the candidate.

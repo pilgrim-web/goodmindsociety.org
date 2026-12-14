@@ -2,154 +2,241 @@
   command = "npm run build"
   publish = "public"
 
-# --------------------
-# Language-prefixed rewrites (NO 301/302 redirects)
-# --------------------
+# Baseline headers and CSP observation for public pages.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Content-Security-Policy-Report-Only = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'"
 
-# English (specific first)
-[[redirects]]
-  from = "/en/blog/post/*"
-  to = "/blog/post.html"
-  status = 200
+# Decap and the Identity widget inject styles at run time. Script access is
+# limited to the local origin, the two SRI-pinned entry scripts, and lazy
+# modules from the exact pinned Decap release path.
+# Validate these overlapping rules on Netlify before enforcing either policy.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+    Content-Security-Policy-Report-Only = "default-src 'none'; script-src 'self' 'sha384-rfAHdkwl/a4rb5hLaI4kHAhJTWOHjxZk6Gdhi6+HCXQnjbM5gkKK/gZFEjZGHONZ' 'sha384-MAdObDadoqoePDQvPhzv1agDE3KloGTIeks4xnidQUtcLLejonvqG0S6cAMuNa2D' https://cdn.jsdelivr.net/npm/decap-cms@3.19.0/dist/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-src 'self'; frame-ancestors 'none'; object-src 'none'"
+
+# Static route aliases. Exact matches allow unknown routes to return 404.
 
 [[redirects]]
-  from = "/en/blog/*"
-  to = "/blog/index.html"
-  status = 200
-
-[[redirects]]
-  from = "/en/about/*"
+  from = "/about"
   to = "/about.html"
   status = 200
 
 [[redirects]]
-  from = "/en/linkers/*"
+  from = "/linkers"
   to = "/linkers.html"
   status = 200
 
 [[redirects]]
-  from = "/en/contact/*"
+  from = "/contact"
   to = "/contact.html"
   status = 200
 
 [[redirects]]
-  from = "/en/get-involved/*"
+  from = "/get-involved"
   to = "/get-involved.html"
   status = 200
 
-# English catch-all LAST
 [[redirects]]
-  from = "/en/*"
-  to = "/index.html"
-  status = 200
-
-# Korean (specific first)
-[[redirects]]
-  from = "/ko/blog/post/*"
+  from = "/blog/post"
   to = "/blog/post.html"
   status = 200
 
 [[redirects]]
-  from = "/ko/blog/*"
-  to = "/blog/index.html"
+  from = "/policies"
+  to = "/policies.html"
   status = 200
 
 [[redirects]]
-  from = "/ko/about/*"
+  from = "/form-received"
+  to = "/form-received.html"
+  status = 200
+
+[[redirects]]
+  from = "/en/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/en/about"
   to = "/about.html"
   status = 200
 
 [[redirects]]
-  from = "/ko/linkers/*"
+  from = "/en/linkers"
   to = "/linkers.html"
   status = 200
 
 [[redirects]]
-  from = "/ko/contact/*"
+  from = "/en/contact"
   to = "/contact.html"
   status = 200
 
 [[redirects]]
-  from = "/ko/get-involved/*"
+  from = "/en/get-involved"
   to = "/get-involved.html"
   status = 200
 
-# Korean catch-all LAST
 [[redirects]]
-  from = "/ko/*"
-  to = "/index.html"
+  from = "/en/blog"
+  to = "/blog/index.html"
   status = 200
 
-# Spanish (specific first)
 [[redirects]]
-  from = "/es/blog/post/*"
+  from = "/en/blog/post"
   to = "/blog/post.html"
   status = 200
 
 [[redirects]]
-  from = "/es/blog/*"
-  to = "/blog/index.html"
+  from = "/en/policies"
+  to = "/policies.html"
   status = 200
 
 [[redirects]]
-  from = "/es/about/*"
+  from = "/en/form-received"
+  to = "/form-received.html"
+  status = 200
+
+[[redirects]]
+  from = "/ko/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/ko/about"
   to = "/about.html"
   status = 200
 
 [[redirects]]
-  from = "/es/linkers/*"
+  from = "/ko/linkers"
   to = "/linkers.html"
   status = 200
 
 [[redirects]]
-  from = "/es/contact/*"
+  from = "/ko/contact"
   to = "/contact.html"
   status = 200
 
 [[redirects]]
-  from = "/es/get-involved/*"
+  from = "/ko/get-involved"
   to = "/get-involved.html"
   status = 200
 
-# Spanish catch-all LAST
 [[redirects]]
-  from = "/es/*"
-  to = "/index.html"
+  from = "/ko/blog"
+  to = "/blog/index.html"
   status = 200
 
-# Chinese (specific first)
 [[redirects]]
-  from = "/zh/blog/post/*"
+  from = "/ko/blog/post"
   to = "/blog/post.html"
   status = 200
 
 [[redirects]]
-  from = "/zh/blog/*"
-  to = "/blog/index.html"
+  from = "/ko/policies"
+  to = "/policies.html"
   status = 200
 
 [[redirects]]
-  from = "/zh/about/*"
+  from = "/ko/form-received"
+  to = "/form-received.html"
+  status = 200
+
+[[redirects]]
+  from = "/es/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/es/about"
   to = "/about.html"
   status = 200
 
 [[redirects]]
-  from = "/zh/linkers/*"
+  from = "/es/linkers"
   to = "/linkers.html"
   status = 200
 
 [[redirects]]
-  from = "/zh/contact/*"
+  from = "/es/contact"
   to = "/contact.html"
   status = 200
 
 [[redirects]]
-  from = "/zh/get-involved/*"
+  from = "/es/get-involved"
   to = "/get-involved.html"
   status = 200
 
-# Chinese catch-all LAST
 [[redirects]]
-  from = "/zh/*"
+  from = "/es/blog"
+  to = "/blog/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/es/blog/post"
+  to = "/blog/post.html"
+  status = 200
+
+[[redirects]]
+  from = "/es/policies"
+  to = "/policies.html"
+  status = 200
+
+[[redirects]]
+  from = "/es/form-received"
+  to = "/form-received.html"
+  status = 200
+
+[[redirects]]
+  from = "/zh/"
   to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/zh/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/zh/linkers"
+  to = "/linkers.html"
+  status = 200
+
+[[redirects]]
+  from = "/zh/contact"
+  to = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/zh/get-involved"
+  to = "/get-involved.html"
+  status = 200
+
+[[redirects]]
+  from = "/zh/blog"
+  to = "/blog/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/zh/blog/post"
+  to = "/blog/post.html"
+  status = 200
+
+[[redirects]]
+  from = "/zh/policies"
+  to = "/policies.html"
+  status = 200
+
+[[redirects]]
+  from = "/zh/form-received"
+  to = "/form-received.html"
   status = 200

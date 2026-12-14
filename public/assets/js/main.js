@@ -1,373 +1,274 @@
 (() => {
   "use strict";
 
-  const SUPPORTED_LANGS = ["en", "ko", "es", "zh"];
-  const DEFAULT_LANG = "en";
-  const I18N_PATH = "/i18n/strings.json";
+  const supportedLanguages = ["en", "ko", "es", "zh"];
+  const defaultLanguage = "en";
+  const localizedRoutes = new Set([
+    "/", "/about/", "/linkers/", "/contact/", "/get-involved/",
+    "/blog/", "/blog/post/", "/policies/", "/form-received/",
+  ]);
+  const translatedAttributes = new Set(["aria-label", "placeholder", "title"]);
+  const slugPattern = /^[\p{L}\p{N}][\p{L}\p{M}\p{N}_-]{0,159}$/u;
+  let language = defaultLanguage;
+  let strings;
 
-  const state = {
-    lang: DEFAULT_LANG,
-    strings: null,
-    stringsPromise: null,
-  };
-
-  const isExternalHref = (href) => {
-    return /^(https?:)?\/\//i.test(href);
-  };
-
-  const hasProtocol = (href) => {
-    return /^(mailto:|tel:|sms:|javascript:|#)/i.test(href);
-  };
-
-  const stripLangPrefix = (pathname) => {
-    const match = pathname.match(/^\/(en|ko|es|zh)(?=\/|$)/);
-    if (!match) return pathname || "/";
-
-    const stripped = pathname.slice(match[0].length);
-    if (!stripped) return "/";
-    return stripped.startsWith("/") ? stripped : `/${stripped}`;
-  };
-
-  const normalizePath = (pathname) => {
-    if (!pathname) return "/";
-    let out = pathname.replace(/\/{2,}/g, "/");
-    if (!out.startsWith("/")) out = `/${out}`;
-    return out;
-  };
-
-  const detectLangFromPath = () => {
-    const first = window.location.pathname.split("/").filter(Boolean)[0];
-    return SUPPORTED_LANGS.includes(first) ? first : null;
-  };
-
-  const getStoredLang = () => {
+  const readLanguage = () => {
+    const pathLanguage = window.location.pathname.split("/")[1];
+    if (supportedLanguages.includes(pathLanguage)) return pathLanguage;
     try {
-      const value = localStorage.getItem("gms_lang");
-      return SUPPORTED_LANGS.includes(value) ? value : null;
-    } catch (error) {
+      const saved = localStorage.getItem("gms_lang");
+      if (supportedLanguages.includes(saved)) return saved;
+    } catch {
+      // Storage can be disabled by the browser.
+    }
+    return defaultLanguage;
+  };
+
+  const saveLanguage = () => {
+    try {
+      localStorage.setItem("gms_lang", language);
+    } catch {
+      // Language-prefixed routes still work without storage.
+    }
+  };
+
+  const fetchJSON = async (path) => {
+    const response = await fetch(path, { cache: "no-store" });
+    if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
+    return response.json();
+  };
+
+  const t = (key, lang = language, fallback = key) => {
+    for (const candidate of [lang, defaultLanguage]) {
+      const dictionary = strings?.[candidate];
+      if (dictionary && Object.hasOwn(dictionary, key) && typeof dictionary[key] === "string") {
+        return dictionary[key];
+      }
+    }
+    return fallback;
+  };
+
+  const canonicalRoute = (pathname) => {
+    const path = pathname.replace(/^\/(en|ko|es|zh)(?=\/|$)/, "") || "/";
+    const route = path.replace(/(?:\/index)?\.html$/, "").replace(/\/+$/, "") + "/";
+    return localizedRoutes.has(route) ? route : null;
+  };
+
+  const withLang = (href, langOverride = language) => {
+    if (typeof href !== "string" || /[\u0000-\u001f\u007f\\]/.test(href)) return null;
+    const value = href.trim();
+    if (value.startsWith("//")) return null;
+    if (value.startsWith("#")) return value;
+
+    let url;
+    try {
+      url = new URL(value, window.location.origin);
+    } catch {
       return null;
     }
+    if (url.username || url.password) return null;
+    if (["mailto:", "tel:", "sms:"].includes(url.protocol)) return url.href;
+    if (url.protocol === "https:" && url.origin !== window.location.origin) return url.href;
+    if (url.origin !== window.location.origin || !["https:", "http:"].includes(url.protocol)) return null;
+
+    const route = canonicalRoute(url.pathname);
+    const lang = supportedLanguages.includes(langOverride) ? langOverride : defaultLanguage;
+    return `${route ? `/${lang}${route}` : url.pathname}${url.search}${url.hash}`;
   };
 
-  const setStoredLang = (lang) => {
-    try {
-      localStorage.setItem("gms_lang", lang);
-    } catch (error) {
-      // Ignore storage errors.
-    }
-  };
-
-  const ensureLang = (value) => {
-    return SUPPORTED_LANGS.includes(value) ? value : DEFAULT_LANG;
-  };
-
-  const getLang = () => {
-    const fromPath = detectLangFromPath();
-    if (fromPath) return fromPath;
-    return ensureLang(getStoredLang() || DEFAULT_LANG);
-  };
-
-  const loadStrings = async () => {
-    if (state.strings) return state.strings;
-    if (!state.stringsPromise) {
-      state.stringsPromise = fetch(I18N_PATH, { cache: "no-store" })
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`i18n load failed: ${response.status}`);
-          }
-          return response.json();
-        })
-        .then((json) => {
-          state.strings = json;
-          return json;
-        });
-    }
-    return state.stringsPromise;
-  };
-
-  const getDictionary = (lang) => {
-    if (!state.strings) return {};
-    return state.strings[lang] || state.strings[DEFAULT_LANG] || {};
-  };
-
-  const t = (key, lang = state.lang) => {
-    const dict = getDictionary(lang);
-    const fallback = getDictionary(DEFAULT_LANG);
-    return dict[key] ?? fallback[key] ?? key;
-  };
-
-  const withLang = (url, langOverride) => {
-    const activeLang = ensureLang(langOverride || state.lang);
-    if (!url) return `/${activeLang}/`;
-    if (hasProtocol(url) || isExternalHref(url)) return url;
-
-    const parsed = new URL(url, window.location.origin);
-    if (parsed.origin !== window.location.origin) return url;
-
-    const pathNoLang = normalizePath(stripLangPrefix(parsed.pathname));
-    const finalPath = pathNoLang === "/" ? `/${activeLang}/` : `/${activeLang}${pathNoLang}`;
-
-    return `${finalPath}${parsed.search}${parsed.hash}`;
+  const forwardIdentityCallback = () => {
+    const { pathname, hash } = window.location;
+    if (canonicalRoute(pathname) !== "/" || !hash) return false;
+    const params = new URLSearchParams(hash.slice(1));
+    const tokenKeys = ["confirmation_token", "invite_token", "recovery_token", "email_change_token"];
+    if (!tokenKeys.some((key) => params.get(key)) && !params.get("access_token")) return false;
+    window.location.replace(`/admin/${hash}`);
+    return true;
   };
 
   const applyTranslations = () => {
-    document.documentElement.lang = state.lang;
-
-    const nodes = document.querySelectorAll("[data-i18n]");
-    nodes.forEach((node) => {
-      const key = node.getAttribute("data-i18n");
-      if (!key) return;
-      const translated = t(key);
-      const attrSpec = node.getAttribute("data-i18n-attr");
-
-      if (attrSpec) {
-        attrSpec
-          .split("|")
-          .map((item) => item.trim())
-          .filter(Boolean)
-          .forEach((attrName) => node.setAttribute(attrName, translated));
-      } else {
+    if (!strings) return;
+    document.documentElement.lang = language === "zh" ? "zh-Hans" : language;
+    document.querySelectorAll("[data-i18n]").forEach((node) => {
+      const key = node.dataset.i18n;
+      const translated = t(key, language, null);
+      if (translated === null) return;
+      const attributes = node.dataset.i18nAttr;
+      if (attributes === undefined) {
         node.textContent = translated;
+        return;
+      }
+      for (const attribute of attributes.split("|").map((value) => value.trim())) {
+        if (translatedAttributes.has(attribute)) node.setAttribute(attribute, translated);
       }
     });
   };
 
-  const rewriteInternalLinks = () => {
-    const links = document.querySelectorAll("a[data-lang-link]");
-    links.forEach((link) => {
-      const original = link.getAttribute("data-original-href") || link.getAttribute("href") || "";
-      if (!link.hasAttribute("data-original-href")) {
-        link.setAttribute("data-original-href", original);
-      }
-      link.setAttribute("href", withLang(original));
+  const initLanguageLinks = () => {
+    document.querySelectorAll("a[data-lang-link]").forEach((link) => {
+      const href = withLang(link.getAttribute("href"));
+      if (href === null) link.removeAttribute("href");
+      else link.setAttribute("href", href);
     });
-  };
 
-  const initLanguageSelect = () => {
     const select = document.querySelector("[data-language-select]");
     if (!select) return;
-
-    select.value = state.lang;
-
-    select.addEventListener("change", (event) => {
-      const nextLang = ensureLang(event.target.value);
-      setStoredLang(nextLang);
-
-      const pathNoLang = normalizePath(stripLangPrefix(window.location.pathname));
-      const targetPath = pathNoLang === "/" ? `/${nextLang}/` : `/${nextLang}${pathNoLang}`;
-      window.location.assign(`${targetPath}${window.location.search}${window.location.hash}`);
+    select.value = language;
+    select.addEventListener("change", () => {
+      if (!supportedLanguages.includes(select.value)) return;
+      const route = canonicalRoute(window.location.pathname) || "/";
+      window.location.assign(withLang(`${route}${window.location.search}${window.location.hash}`, select.value));
     });
   };
 
   const initMobileNav = () => {
     const toggle = document.querySelector("[data-nav-toggle]");
-    if (!toggle) return;
-
-    const controlsId = toggle.getAttribute("aria-controls");
-    if (!controlsId) return;
-
-    const nav = document.getElementById(controlsId);
+    const nav = toggle && document.getElementById(toggle.getAttribute("aria-controls"));
     if (!nav) return;
 
-    const closeNav = () => {
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
+    nav.classList.add("is-enhanced");
+    toggle.hidden = false;
+    const setOpen = (open) => {
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
     };
-
-    toggle.addEventListener("click", () => {
-      const next = !nav.classList.contains("is-open");
-      nav.classList.toggle("is-open", next);
-      toggle.setAttribute("aria-expanded", String(next));
-    });
-
+    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
     document.addEventListener("click", (event) => {
-      const target = event.target;
-      if (!(target instanceof Node)) return;
-      if (nav.contains(target) || toggle.contains(target)) return;
-      closeNav();
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
     });
-
-    nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeNav);
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !nav.classList.contains("is-open")) return;
+      setOpen(false);
+      toggle.focus();
     });
+    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
   };
 
-  const initReveal = () => {
-    const nodes = document.querySelectorAll(".reveal");
+  const initReveal = (root = document) => {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const nodes = root.querySelectorAll(".reveal:not(.will-reveal)");
     if (!nodes.length) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      nodes.forEach((node) => node.classList.add("is-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.16 }
-    );
-
-    nodes.forEach((node) => observer.observe(node));
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.08 });
+    nodes.forEach((node) => {
+      node.classList.add("will-reveal");
+      observer.observe(node);
+    });
   };
 
   const getLocalizedValue = (value) => {
-    if (!value) return "";
     if (typeof value === "string") return value;
-    return value[state.lang] || value[DEFAULT_LANG] || Object.values(value)[0] || "";
+    const candidates = [value?.[language], value?.[defaultLanguage], ...Object.values(value ?? {})];
+    return candidates.find((candidate) => typeof candidate === "string" && candidate) ?? "";
   };
 
   const renderSafeParagraphs = (container, text) => {
     if (!container) return;
-    container.innerHTML = "";
-
-    const normalized = String(text || "").replace(/\r\n/g, "\n");
-    const chunks = normalized
-      .split(/\n\s*\n/g)
-      .map((part) => part.trim())
-      .filter(Boolean);
-
-    chunks.forEach((chunk) => {
-      const p = document.createElement("p");
-      p.textContent = chunk;
-      container.appendChild(p);
-    });
+    const chunks = text.replace(/\r\n/g, "\n").split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+    container.replaceChildren(...chunks.map((chunk) => {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = chunk;
+      return paragraph;
+    }));
   };
+
+  const validSlug = (value) => typeof value === "string" && slugPattern.test(value);
 
   const loadBlogIndex = async () => {
-    const response = await fetch("/blog/index.json", { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error(`blog index load failed: ${response.status}`);
-    }
-    const payload = await response.json();
-    if (Array.isArray(payload)) return payload;
-    if (Array.isArray(payload.posts)) return payload.posts;
-    return [];
+    const payload = await fetchJSON("/blog/index.json");
+    const posts = Array.isArray(payload) ? payload : payload?.posts;
+    if (!Array.isArray(posts)) throw new Error("Invalid blog index");
+    return posts.filter((post) => validSlug(post?.slug));
   };
 
-  const initBlogIndex = async () => {
-    const list = document.querySelector("[data-blog-list]");
-    if (!list) return;
+  const blogMessage = (key, fallback) => t(key, language, fallback);
 
+  const initBlogIndex = async (list) => {
     try {
       const posts = await loadBlogIndex();
-      list.innerHTML = "";
-
-      posts.forEach((post) => {
+      if (!posts.length) {
+        list.textContent = blogMessage("blog.empty", "No posts yet. Please check back soon.");
+        return;
+      }
+      list.replaceChildren(...posts.map((post) => {
         const item = document.createElement("article");
         item.className = "card reveal";
 
-        const titleEl = document.createElement("h3");
-        titleEl.textContent = getLocalizedValue(post.title);
-
-        const dateEl = document.createElement("p");
-        dateEl.className = "form-note";
-        dateEl.textContent = post.date || "";
-
-        const excerptEl = document.createElement("p");
-        excerptEl.textContent = getLocalizedValue(post.excerpt);
-
+        const title = document.createElement("h3");
+        title.textContent = getLocalizedValue(post.title);
+        const date = document.createElement("p");
+        date.className = "form-note";
+        date.textContent = typeof post.date === "string" ? post.date : "";
+        const excerpt = document.createElement("p");
+        excerpt.textContent = getLocalizedValue(post.excerpt);
         const link = document.createElement("a");
         link.className = "btn btn-secondary";
-        link.textContent = t("blog.read_more");
-        link.href = withLang(`/blog/post/?slug=${encodeURIComponent(post.slug || "")}`);
-
-        item.appendChild(titleEl);
-        item.appendChild(dateEl);
-        item.appendChild(excerptEl);
-        item.appendChild(link);
-        list.appendChild(item);
-      });
-
-      initReveal();
-    } catch (error) {
-      list.innerHTML = "";
-      const empty = document.createElement("p");
-      empty.textContent = t("blog.empty");
-      list.appendChild(empty);
+        link.textContent = blogMessage("blog.read_more", "Read more");
+        link.href = withLang(`/blog/post/?${new URLSearchParams({ slug: post.slug })}`);
+        item.append(title, date, excerpt, link);
+        return item;
+      }));
+      initReveal(list);
+    } catch {
+      list.textContent = blogMessage("blog.unavailable", "The blog is temporarily unavailable. Please try again later.");
     }
   };
 
-  const initBlogPost = async () => {
-    const root = document.querySelector("[data-blog-post]");
-    if (!root) return;
-
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get("slug");
-
-    const titleEl = root.querySelector("[data-post-title]");
-    const dateEl = root.querySelector("[data-post-date]");
-    const excerptEl = root.querySelector("[data-post-excerpt]");
-    const bodyEl = root.querySelector("[data-post-body]");
-
-    if (!slug) {
-      if (titleEl) titleEl.textContent = t("blog.post.not_found");
+  const initBlogPost = async (root) => {
+    const slugs = new URLSearchParams(window.location.search).getAll("slug");
+    const title = root.querySelector("[data-post-title]");
+    const notFound = () => {
+      title.textContent = blogMessage("blog.post.not_found", "Sorry, we could not find that post.");
+    };
+    if (slugs.length !== 1 || !validSlug(slugs[0])) {
+      notFound();
       return;
     }
 
     try {
       const posts = await loadBlogIndex();
-      const post = posts.find((entry) => entry.slug === slug);
-
+      const post = posts.find((entry) => entry.slug === slugs[0]);
       if (!post) {
-        if (titleEl) titleEl.textContent = t("blog.post.not_found");
+        notFound();
         return;
       }
-
       const localizedTitle = getLocalizedValue(post.title);
-      const localizedExcerpt = getLocalizedValue(post.excerpt);
-      const localizedBody = getLocalizedValue(post.body);
-
-      if (titleEl) titleEl.textContent = localizedTitle;
-      if (dateEl) dateEl.textContent = post.date || "";
-      if (excerptEl) excerptEl.textContent = localizedExcerpt;
-      renderSafeParagraphs(bodyEl, localizedBody);
-
-      document.title = `${localizedTitle} | ${t("site.name")}`;
-    } catch (error) {
-      if (titleEl) titleEl.textContent = t("blog.post.not_found");
+      title.textContent = localizedTitle;
+      root.querySelector("[data-post-date]").textContent = typeof post.date === "string" ? post.date : "";
+      root.querySelector("[data-post-excerpt]").textContent = getLocalizedValue(post.excerpt);
+      renderSafeParagraphs(root.querySelector("[data-post-body]"), getLocalizedValue(post.body));
+      document.title = `${localizedTitle} | ${t("site.name", language, "Good Mind Society")}`;
+    } catch {
+      title.textContent = blogMessage("blog.unavailable", "The blog is temporarily unavailable. Please try again later.");
     }
   };
 
   const init = async () => {
-    state.lang = getLang();
-    setStoredLang(state.lang);
+    if (forwardIdentityCallback()) return;
+    language = readLanguage();
+    saveLanguage();
+    window.gms = { get lang() { return language; }, t, withLang };
 
-    await loadStrings();
-    window.gms = {
-      get lang() {
-        return state.lang;
-      },
-      t,
-      withLang,
-    };
-
-    applyTranslations();
-    rewriteInternalLinks();
-    initLanguageSelect();
+    initLanguageLinks();
     initMobileNav();
     initReveal();
-    await initBlogIndex();
-    await initBlogPost();
+    try {
+      strings = await fetchJSON("/i18n/strings.json");
+      applyTranslations();
+    } catch {
+      // The original English HTML remains visible and links still work.
+    }
+
+    const list = document.querySelector("[data-blog-list]");
+    const post = document.querySelector("[data-blog-post]");
+    if (list) await initBlogIndex(list);
+    if (post) await initBlogPost(post);
   };
 
-  document.addEventListener("DOMContentLoaded", () => {
-    init().catch(() => {
-      window.gms = {
-        get lang() {
-          return state.lang;
-        },
-        t: (key) => key,
-        withLang,
-      };
-      rewriteInternalLinks();
-      initLanguageSelect();
-      initMobileNav();
-      initReveal();
-    });
-  });
+  document.addEventListener("DOMContentLoaded", init);
 })();

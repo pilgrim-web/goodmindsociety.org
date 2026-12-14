@@ -3,21 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>Good Mind Society CMS</title>
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <link rel="icon" href="/assets/img/about-04.svg" type="image/svg+xml" />
+    <script defer src="https://cdn.jsdelivr.net/npm/netlify-identity-widget@2.0.4/build/netlify-identity-widget.js"
+      integrity="sha384-rfAHdkwl/a4rb5hLaI4kHAhJTWOHjxZk6Gdhi6+HCXQnjbM5gkKK/gZFEjZGHONZ" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/decap-cms@3.19.0/dist/decap-cms.js"
+      integrity="sha384-MAdObDadoqoePDQvPhzv1agDE3KloGTIeks4xnidQUtcLLejonvqG0S6cAMuNa2D" crossorigin="anonymous"></script>
   </head>
   <body>
-    <script src="https://unpkg.com/decap-cms@^3.4.0/dist/decap-cms.js"></script>
-    <script>
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on("init", user => {
-          if (!user) {
-            window.netlifyIdentity.on("login", () => {
-              document.location.href = "/admin/";
-            });
-          }
-        });
-      }
-    </script>
+    <noscript>JavaScript is required to open the Good Mind Society editor.</noscript>
   </body>
 </html>

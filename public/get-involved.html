@@ -4,23 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title data-i18n="get_involved.hero.title">Get Involved</title>
+    <link rel="icon" href="/assets/img/about-04.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/assets/css/main.css" />
     <script defer src="/assets/js/main.js"></script>
-    <style>
-      :root {
-        --hero-image-get-involved: url("/assets/img/get-involved-hero-media.jpg");
-      }
-
-      .page-get-involved {
-        --hero-fill: #ffffff;
-      }
-
-      .page-get-involved .hero__media {
-        background-image:
-          var(--hero-image-get-involved),
-          linear-gradient(180deg, var(--hero-fill), var(--hero-fill));
-      }
-    </style>
   </head>
   <body class="page-get-involved">
     <a class="skip-link" href="#main" data-i18n="common.skip_to_content">Skip to content</a>
@@ -38,12 +24,13 @@
           aria-controls="primary-nav"
           aria-expanded="false"
           data-nav-toggle
+          hidden
         >
           <span class="sr-only" data-i18n="common.menu_toggle">Toggle navigation</span>
           <span aria-hidden="true">☰</span>
         </button>
 
-        <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <nav id="primary-nav" class="site-nav" aria-label="Primary navigation" data-i18n="nav.primary" data-i18n-attr="aria-label">
           <ul class="nav-list">
             <li><a href="/" data-lang-link data-i18n="nav.home">Home</a></li>
             <li><a href="/about/" data-lang-link data-i18n="nav.about">About</a></li>
@@ -53,11 +40,11 @@
             <li><a class="nav__link" href="/blog/" data-lang-link data-i18n="nav.blog">Blog</a></li>
             <li class="language-control">
               <label for="language-select" data-i18n="nav.language">Language</label>
-              <select id="language-select" class="language-select" data-language-select aria-label="Language">
-                <option value="en" data-i18n="lang.en">Eng</option>
-                <option value="ko" data-i18n="lang.ko">Korean</option>
-                <option value="es" data-i18n="lang.es">Spanish</option>
-                <option value="zh" data-i18n="lang.zh">Chinese</option>
+              <select id="language-select" class="language-select" data-language-select>
+                <option value="en" data-i18n="lang.en">English</option>
+                <option value="ko" data-i18n="lang.ko">한국어</option>
+                <option value="es" data-i18n="lang.es">Español</option>
+                <option value="zh" data-i18n="lang.zh">简体中文</option>
               </select>
             </li>
           </ul>
@@ -65,7 +52,7 @@
       </div>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="hero">
         <div class="container hero__inner">
           <div class="hero__content stack reveal">
@@ -89,26 +76,30 @@
           <article class="card stack reveal">
             <h2 data-i18n="get_involved.volunteer.title">Volunteer</h2>
             <p data-i18n="get_involved.volunteer.body">Share your time and skills to support learners and families.</p>
-            <form name="volunteer" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form">
+            <form name="volunteer" method="POST" action="/form-received/" data-netlify="true" netlify-honeypot="bot-field" class="form">
               <input type="hidden" name="form-name" value="volunteer" />
-              <p class="sr-only">
-                <label>Do not fill this out if you are human: <input name="bot-field" /></label>
+              <p hidden>
+                <label>Do not fill this out if you are human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
               </p>
 
               <div class="form__row">
                 <label for="volunteer-name" data-i18n="get_involved.form.name">Name</label>
-                <input id="volunteer-name" name="name" type="text" required />
+                <input id="volunteer-name" name="name" type="text" autocomplete="name" maxlength="100" required />
               </div>
 
               <div class="form__row">
                 <label for="volunteer-email" data-i18n="get_involved.form.email">Email</label>
-                <input id="volunteer-email" name="email" type="email" required />
+                <input id="volunteer-email" name="email" type="email" autocomplete="email" maxlength="254" required />
               </div>
 
               <div class="form__row">
                 <label for="volunteer-message" data-i18n="get_involved.form.message">Message</label>
-                <textarea id="volunteer-message" name="message" required></textarea>
+                <textarea id="volunteer-message" name="message" maxlength="5000" required></textarea>
               </div>
+
+              <p class="form-note" data-i18n="forms.privacy">Please leave out sensitive information.</p>
+
+              <a class="form-note inline-link" href="/policies/#privacy" data-lang-link data-i18n="footer.privacy">Privacy Policy</a>
 
               <button type="submit" class="btn btn-primary" data-i18n="get_involved.form.submit">Submit</button>
             </form>
@@ -123,26 +114,30 @@
             <p data-i18n="get_involved.partner.body">
               Partner with us to build sustainable programs in your community.
             </p>
-            <form name="partner" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form">
+            <form name="partner" method="POST" action="/form-received/" data-netlify="true" netlify-honeypot="bot-field" class="form">
               <input type="hidden" name="form-name" value="partner" />
-              <p class="sr-only">
-                <label>Do not fill this out if you are human: <input name="bot-field" /></label>
+              <p hidden>
+                <label>Do not fill this out if you are human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
               </p>
 
               <div class="form__row">
                 <label for="partner-name" data-i18n="get_involved.form.name">Name</label>
-                <input id="partner-name" name="name" type="text" required />
+                <input id="partner-name" name="name" type="text" autocomplete="name" maxlength="100" required />
               </div>
 
               <div class="form__row">
                 <label for="partner-email" data-i18n="get_involved.form.email">Email</label>
-                <input id="partner-email" name="email" type="email" required />
+                <input id="partner-email" name="email" type="email" autocomplete="email" maxlength="254" required />
               </div>
 
               <div class="form__row">
                 <label for="partner-message" data-i18n="get_involved.form.message">Message</label>
-                <textarea id="partner-message" name="message" required></textarea>
+                <textarea id="partner-message" name="message" maxlength="5000" required></textarea>
               </div>
+
+              <p class="form-note" data-i18n="forms.privacy">Please leave out sensitive information.</p>
+
+              <a class="form-note inline-link" href="/policies/#privacy" data-lang-link data-i18n="footer.privacy">Privacy Policy</a>
 
               <button type="submit" class="btn btn-primary" data-i18n="get_involved.form.submit">Submit</button>
             </form>
@@ -155,6 +150,8 @@
           <article class="card stack reveal">
             <h2 data-i18n="nav.donate">Donate</h2>
             <p data-i18n="footer.mission">Cultivating good minds through education and service.</p>
+            <p data-i18n="donate.info">Donations are voluntary. Stripe processes payments on its own checkout page.</p>
+            <a class="inline-link" href="/policies/#donations" data-lang-link data-i18n="policies.donations.title">Donation information</a>
             <div>
               <a
                 class="btn btn-primary"
@@ -189,24 +186,25 @@
               <li><a href="/linkers/" data-lang-link data-i18n="nav.linkers">Linkers 2.0</a></li>
               <li><a href="/contact/" data-lang-link data-i18n="nav.contact">Contact</a></li>
               <li><a href="/get-involved/" data-lang-link data-i18n="nav.get_involved">Get Involved</a></li>
-              <li><a href="/blog/" data-lang-link data-i18n="blog.hero.title">Blog</a></li>
+              <li><a href="/blog/" data-lang-link data-i18n="nav.blog">Blog</a></li>
             </ul>
           </section>
 
           <section>
             <h2 class="footer-title" data-i18n="footer.legal">Legal</h2>
             <ul class="footer-links">
-              <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
-              <li><a href="#" data-i18n="footer.terms">Terms of Service</a></li>
+              <li><a href="/policies/#privacy" data-lang-link data-i18n="footer.privacy">Privacy Policy</a></li>
+              <li><a href="/policies/" data-lang-link data-i18n="policies.title">Site and software policies</a></li>
+              <li><a href="/policies/#terms" data-lang-link data-i18n="footer.terms">Terms of Use</a></li>
             </ul>
           </section>
 
           <section>
             <h2 class="footer-title" data-i18n="footer.social">SNS</h2>
             <ul class="footer-links">
-              <li><a href="#" data-i18n="footer.instagram">Instagram</a></li>
-              <li><a href="#" data-i18n="footer.youtube">YouTube</a></li>
-              <li><a href="#" data-i18n="footer.facebook">Facebook</a></li>
+              <li><span data-i18n="footer.instagram">Instagram</span></li>
+              <li><span data-i18n="footer.youtube">YouTube</span></li>
+              <li><span data-i18n="footer.facebook">Facebook</span></li>
             </ul>
           </section>
         </div>

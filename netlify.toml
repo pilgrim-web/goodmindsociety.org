@@ -24,15 +24,6 @@
     Referrer-Policy = "no-referrer"
     Content-Security-Policy-Report-Only = "default-src 'none'; script-src 'self' 'sha384-rfAHdkwl/a4rb5hLaI4kHAhJTWOHjxZk6Gdhi6+HCXQnjbM5gkKK/gZFEjZGHONZ' 'sha384-MAdObDadoqoePDQvPhzv1agDE3KloGTIeks4xnidQUtcLLejonvqG0S6cAMuNa2D' https://cdn.jsdelivr.net/npm/decap-cms@3.19.0/dist/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-src 'self'; frame-ancestors 'none'; object-src 'none'"
 
-# Approval is required before adding a download. Any future file at this path
-# must be served as an attachment, with a sandbox enforced even in report-only.
-[[headers]]
-  for = "/downloads/*"
-  [headers.values]
-    Content-Type = "application/octet-stream"
-    Content-Disposition = "attachment"
-    Content-Security-Policy = "sandbox; default-src 'none'; frame-ancestors 'none'"
-
 # Static route aliases. Exact matches allow unknown routes to return 404.
 
 [[redirects]]

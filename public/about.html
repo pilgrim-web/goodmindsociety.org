@@ -3,98 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>About</title>
+    <title data-i18n="about.hero.title">About</title>
     <link rel="stylesheet" href="/assets/css/main.css" />
     <script defer src="/assets/js/main.js"></script>
-    <style>
-      :root {
-        --hero-image-about: url("/assets/img/about-hero-media.jpg");
-      }
-
-      .page-about {
-        --hero-fill: #ffffff;
-      }
-
-      .page-about .hero__media {
-        background-image:
-          var(--hero-image-about),
-          linear-gradient(180deg, var(--hero-fill), var(--hero-fill));
-      }
-
-      .about-article {
-        padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(4rem, 7vw, 6rem);
-      }
-
-      .about-block {
-        display: grid;
-        grid-template-columns: 1.6fr 1fr;
-        gap: clamp(1.5rem, 3vw, 3rem);
-        align-items: stretch;
-        padding: clamp(2rem, 4vw, 3.25rem) 0;
-        border-top: 1px solid rgba(112, 112, 112, 0.25);
-      }
-
-      .about-block:first-child {
-        border-top: 0;
-        padding-top: 0;
-      }
-
-      .about-block__text {
-        max-width: 60ch;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 0.85rem;
-      }
-
-      .about-block__text h2 {
-        font-size: clamp(1.35rem, 2.2vw, 1.9rem);
-        line-height: 1.25;
-      }
-
-      .about-block__text p {
-        font-size: clamp(1rem, 1.25vw, 1.08rem);
-        line-height: 1.85;
-      }
-
-      .about-block__art {
-        display: flex;
-        align-items: stretch;
-      }
-
-      .about-block__art svg {
-        width: 100%;
-        height: 100%;
-        min-height: 220px;
-        display: block;
-      }
-
-      @media (max-width: 980px) {
-        .about-block {
-          grid-template-columns: 1.3fr 1fr;
-        }
-      }
-
-      @media (max-width: 740px) {
-        .about-article {
-          padding: 2.5rem 0 3.5rem;
-        }
-
-        .about-block {
-          grid-template-columns: 1fr;
-          gap: 1.1rem;
-          padding: 2rem 0;
-        }
-
-        .about-block__art {
-          order: 2;
-        }
-
-        .about-block__art svg {
-          min-height: 180px;
-        }
-      }
-    </style>
   </head>
   <body class="page-about">
     <a class="skip-link" href="#main" data-i18n="common.skip_to_content">Skip to content</a>
@@ -112,12 +23,13 @@
           aria-controls="primary-nav"
           aria-expanded="false"
           data-nav-toggle
+          hidden
         >
           <span class="sr-only" data-i18n="common.menu_toggle">Toggle navigation</span>
           <span aria-hidden="true">☰</span>
         </button>
 
-        <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <nav id="primary-nav" class="site-nav" aria-label="Primary navigation" data-i18n="nav.primary" data-i18n-attr="aria-label">
           <ul class="nav-list">
             <li><a href="/" data-lang-link data-i18n="nav.home">Home</a></li>
             <li><a href="/about/" data-lang-link data-i18n="nav.about">About</a></li>
@@ -127,11 +39,11 @@
             <li><a class="nav__link" href="/blog/" data-lang-link data-i18n="nav.blog">Blog</a></li>
             <li class="language-control">
               <label for="language-select" data-i18n="nav.language">Language</label>
-              <select id="language-select" class="language-select" data-language-select aria-label="Language">
-                <option value="en" data-i18n="lang.en">Eng</option>
-                <option value="ko" data-i18n="lang.ko">Korean</option>
-                <option value="es" data-i18n="lang.es">Spanish</option>
-                <option value="zh" data-i18n="lang.zh">Chinese</option>
+              <select id="language-select" class="language-select" data-language-select>
+                <option value="en" data-i18n="lang.en">English</option>
+                <option value="ko" data-i18n="lang.ko">한국어</option>
+                <option value="es" data-i18n="lang.es">Español</option>
+                <option value="zh" data-i18n="lang.zh">简体中文</option>
               </select>
             </li>
           </ul>
@@ -139,12 +51,12 @@
       </div>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="hero">
         <div class="container hero__inner">
           <div class="hero__content stack reveal">
-            <h1>About</h1>
-            <p>Education is transformation—and dignity begins with access.</p>
+            <h1 data-i18n="about.hero.title">About</h1>
+            <p data-i18n="about.hero.subtitle">Education is transformation—and dignity begins with access.</p>
           </div>
           <div
             class="hero__media reveal"
@@ -156,7 +68,7 @@
         </div>
       </section>
 
-      <section class="about-article">
+      <section class="about-article" lang="en">
         <div class="container">
           <article class="about-block">
             <div class="about-block__text">
@@ -355,24 +267,25 @@
               <li><a href="/linkers/" data-lang-link data-i18n="nav.linkers">Linkers 2.0</a></li>
               <li><a href="/contact/" data-lang-link data-i18n="nav.contact">Contact</a></li>
               <li><a href="/get-involved/" data-lang-link data-i18n="nav.get_involved">Get Involved</a></li>
-              <li><a href="/blog/" data-lang-link data-i18n="blog.hero.title">Blog</a></li>
+              <li><a href="/blog/" data-lang-link data-i18n="nav.blog">Blog</a></li>
             </ul>
           </section>
 
           <section>
             <h2 class="footer-title" data-i18n="footer.legal">Legal</h2>
             <ul class="footer-links">
-              <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
-              <li><a href="#" data-i18n="footer.terms">Terms of Service</a></li>
+              <li><a href="/policies/#privacy" data-lang-link data-i18n="footer.privacy">Privacy Policy</a></li>
+              <li><a href="/policies/" data-lang-link data-i18n="policies.title">Site and software policies</a></li>
+              <li><a href="/policies/#terms" data-lang-link data-i18n="footer.terms">Terms of Use</a></li>
             </ul>
           </section>
 
           <section>
             <h2 class="footer-title" data-i18n="footer.social">SNS</h2>
             <ul class="footer-links">
-              <li><a href="#" data-i18n="footer.instagram">Instagram</a></li>
-              <li><a href="#" data-i18n="footer.youtube">YouTube</a></li>
-              <li><a href="#" data-i18n="footer.facebook">Facebook</a></li>
+              <li><span data-i18n="footer.instagram">Instagram</span></li>
+              <li><span data-i18n="footer.youtube">YouTube</span></li>
+              <li><span data-i18n="footer.facebook">Facebook</span></li>
             </ul>
           </section>
         </div>

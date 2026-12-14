@@ -8,6 +8,8 @@ const __dirname = path.dirname(__filename);
 const CONTENT_DIR = path.resolve(__dirname, "../content/blog");
 const OUTPUT_PATH = path.resolve(__dirname, "../public/blog/index.json");
 const LANGS = ["en", "ko", "es", "zh"];
+// Keep in sync with the public blog route.
+const SLUG_PATTERN = /^[\p{L}\p{N}][\p{L}\p{M}\p{N}_-]{0,159}$/u;
 
 const ensureDir = async (filepath) => {
   await fs.mkdir(path.dirname(filepath), { recursive: true });
@@ -26,7 +28,7 @@ const parseScalar = (raw) => {
 
 const parseYamlLike = (source) => {
   const lines = source.replace(/\r/g, "").split("\n");
-  const root = {};
+  const root = Object.create(null);
   const stack = [{ indent: -1, obj: root }];
 
   let i = 0;
@@ -57,7 +59,7 @@ const parseYamlLike = (source) => {
     const rest = kv[2] ?? "";
 
     if (rest === "") {
-      const child = {};
+      const child = Object.create(null);
       ctx[key] = child;
       stack.push({ indent, obj: child });
       i += 1;
@@ -106,7 +108,7 @@ const parseYamlLike = (source) => {
 
 const parseMarkdownFile = async (filepath) => {
   const raw = await fs.readFile(filepath, "utf8");
-  const match = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  const match = raw.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
 
   if (!match) {
     throw new Error(`Missing frontmatter in ${path.basename(filepath)}`);
@@ -121,7 +123,7 @@ const toMultilang = (value, fallback = "") => {
   if (value && typeof value === "object" && !Array.isArray(value)) {
     const out = {};
     for (const lang of LANGS) {
-      out[lang] = String(value[lang] ?? value.en ?? fallback ?? "").trim();
+      out[lang] = [value[lang], value.en, fallback].find((text) => typeof text === "string" && text.trim())?.trim() ?? "";
     }
     return out;
   }
@@ -161,13 +163,17 @@ const build = async () => {
   }
 
   const posts = [];
+  const slugs = new Set();
 
   for (const filename of files) {
     const filepath = path.join(CONTENT_DIR, filename);
     const { frontmatter, markdownBody } = await parseMarkdownFile(filepath);
 
     const baseSlug = filename.replace(/\.md$/, "");
-    const slug = String(frontmatter.slug || baseSlug).trim();
+    const slug = (typeof frontmatter.slug === "string" && frontmatter.slug.trim()) || baseSlug;
+    if (!SLUG_PATTERN.test(slug)) throw new Error(`Invalid blog slug in ${filename}`);
+    if (slugs.has(slug)) throw new Error(`Duplicate blog slug in ${filename}`);
+    slugs.add(slug);
     const date = toISODate(frontmatter.date);
 
     posts.push({

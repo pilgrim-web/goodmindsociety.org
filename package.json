@@ -8,6 +8,6 @@
     "dev": "echo 'No local dev server configured. Open files directly or use Netlify CLI if desired.'"
   },
   "engines": {
-    "node": ">=18"
+    "node": "24.x"
   }
 }

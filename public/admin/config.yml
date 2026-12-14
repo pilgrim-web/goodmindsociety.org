@@ -1,17 +1,13 @@
-# Netlify CMS / Decap CMS setup notes:
-# 1) Enable Netlify Identity for this site.
-# 2) Enable Git Gateway in Netlify Identity settings.
-# 3) Create and invite 3 users in Netlify Identity.
-# CMS user accounts are managed in Netlify Identity, not hardcoded here.
-
 backend:
   name: git-gateway
   branch: main
 
+publish_mode: editorial_workflow
 local_backend: false
 
-media_folder: public/assets/img
-public_folder: /assets/img
+# Blog entries currently render as text. CMS uploads stay outside the published site.
+media_folder: content/blog-media
+public_folder: /blog-media
 
 collections:
   - name: blog

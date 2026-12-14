@@ -6,21 +6,6 @@
     <title data-i18n="linkers.hero.title">Linkers 2.0</title>
     <link rel="stylesheet" href="/assets/css/main.css" />
     <script defer src="/assets/js/main.js"></script>
-    <style>
-      :root {
-        --hero-image-linkers: url("/assets/img/linkers-hero-media.jpg");
-      }
-
-      .page-linkers {
-        --hero-fill: #ffffff;
-      }
-
-      .page-linkers .hero__media {
-        background-image:
-          var(--hero-image-linkers),
-          linear-gradient(180deg, var(--hero-fill), var(--hero-fill));
-      }
-    </style>
   </head>
   <body class="page-linkers">
     <a class="skip-link" href="#main" data-i18n="common.skip_to_content">Skip to content</a>
@@ -38,12 +23,13 @@
           aria-controls="primary-nav"
           aria-expanded="false"
           data-nav-toggle
+          hidden
         >
           <span class="sr-only" data-i18n="common.menu_toggle">Toggle navigation</span>
           <span aria-hidden="true">☰</span>
         </button>
 
-        <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <nav id="primary-nav" class="site-nav" aria-label="Primary navigation" data-i18n="nav.primary" data-i18n-attr="aria-label">
           <ul class="nav-list">
             <li><a href="/" data-lang-link data-i18n="nav.home">Home</a></li>
             <li><a href="/about/" data-lang-link data-i18n="nav.about">About</a></li>
@@ -53,11 +39,11 @@
             <li><a class="nav__link" href="/blog/" data-lang-link data-i18n="nav.blog">Blog</a></li>
             <li class="language-control">
               <label for="language-select" data-i18n="nav.language">Language</label>
-              <select id="language-select" class="language-select" data-language-select aria-label="Language">
-                <option value="en" data-i18n="lang.en">Eng</option>
-                <option value="ko" data-i18n="lang.ko">Korean</option>
-                <option value="es" data-i18n="lang.es">Spanish</option>
-                <option value="zh" data-i18n="lang.zh">Chinese</option>
+              <select id="language-select" class="language-select" data-language-select>
+                <option value="en" data-i18n="lang.en">English</option>
+                <option value="ko" data-i18n="lang.ko">한국어</option>
+                <option value="es" data-i18n="lang.es">Español</option>
+                <option value="zh" data-i18n="lang.zh">简体中文</option>
               </select>
             </li>
           </ul>
@@ -65,7 +51,7 @@
       </div>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="hero">
         <div class="container hero__inner">
           <div class="hero__content stack reveal">
@@ -146,6 +132,36 @@
         </div>
       </section>
 
+      <section id="naranhi" class="section" aria-labelledby="naranhi-title">
+        <div class="container">
+          <article class="card stack">
+            <h2 id="naranhi-title" data-i18n="naranhi.title">Naranhi (나란히)</h2>
+            <p data-i18n="naranhi.tagline">Read. Compare. Reflect.</p>
+            <p data-i18n="naranhi.intro">Naranhi is an offline Bible study application developed through Good Mind Society for personal study and group learning.</p>
+            <div class="grid grid--2">
+              <div>
+                <h3 data-i18n="naranhi.features.title">Compare and study</h3>
+                <p data-i18n="naranhi.features.body">Compare up to four editions side by side, look up words, explore Greek terms, search passages, and save bookmarks and study notes.</p>
+              </div>
+              <div>
+                <h3 data-i18n="naranhi.offline.title">Offline use and privacy</h3>
+                <p data-i18n="naranhi.offline.body">The candidate reads Scripture and stores study records locally in the browser. Opening an external link leaves the offline app. Keep any exported notes private and back them up before moving to another browser or file.</p>
+              </div>
+              <div>
+                <h3 data-i18n="naranhi.install.title">Platforms and setup</h3>
+                <p data-i18n="naranhi.install.body">The candidate is a standalone HTML file for modern desktop browsers. Supported browser and device versions are still being tested. Once released, save the HTML file, open it locally, then choose a book, chapter, and editions to compare.</p>
+              </div>
+              <div>
+                <h3 data-i18n="naranhi.release.title">Release notes and download</h3>
+                <p data-i18n="naranhi.release.notes">Version 1.4 Beta includes parallel reading, range annotations, note backup and restore, and optional encryption for study records.</p>
+                <p data-i18n="naranhi.release.status">The free download and its SHA-256 checksum will be posted here after the security and redistribution reviews are complete. No donation or account will be required.</p>
+              </div>
+            </div>
+            <p><a class="inline-link" href="/policies/#credits" data-lang-link data-i18n="naranhi.policies">Credits, licenses and security reporting</a></p>
+          </article>
+        </div>
+      </section>
+
       <section class="section">
         <div class="container">
           <div class="card stack reveal">
@@ -153,7 +169,7 @@
             <p data-i18n="Join as a volunteer or contribute to keep the pathway accessible.">
               Join as a volunteer or contribute to keep the pathway accessible.
             </p>
-            <div class="stack" style="grid-auto-flow: column; justify-content: start; gap: 0.75rem">
+            <div class="actions">
               <a class="btn btn-secondary" href="/get-involved/" data-lang-link data-i18n="nav.get_involved"
                 >Get Involved</a
               >
@@ -190,24 +206,25 @@
               <li><a href="/linkers/" data-lang-link data-i18n="nav.linkers">Linkers 2.0</a></li>
               <li><a href="/contact/" data-lang-link data-i18n="nav.contact">Contact</a></li>
               <li><a href="/get-involved/" data-lang-link data-i18n="nav.get_involved">Get Involved</a></li>
-              <li><a href="/blog/" data-lang-link data-i18n="blog.hero.title">Blog</a></li>
+              <li><a href="/blog/" data-lang-link data-i18n="nav.blog">Blog</a></li>
             </ul>
           </section>
 
           <section>
             <h2 class="footer-title" data-i18n="footer.legal">Legal</h2>
             <ul class="footer-links">
-              <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
-              <li><a href="#" data-i18n="footer.terms">Terms of Service</a></li>
+              <li><a href="/policies/#privacy" data-lang-link data-i18n="footer.privacy">Privacy Policy</a></li>
+              <li><a href="/policies/" data-lang-link data-i18n="policies.title">Site and software policies</a></li>
+              <li><a href="/policies/#terms" data-lang-link data-i18n="footer.terms">Terms of Use</a></li>
             </ul>
           </section>
 
           <section>
             <h2 class="footer-title" data-i18n="footer.social">SNS</h2>
             <ul class="footer-links">
-              <li><a href="#" data-i18n="footer.instagram">Instagram</a></li>
-              <li><a href="#" data-i18n="footer.youtube">YouTube</a></li>
-              <li><a href="#" data-i18n="footer.facebook">Facebook</a></li>
+              <li><span data-i18n="footer.instagram">Instagram</span></li>
+              <li><span data-i18n="footer.youtube">YouTube</span></li>
+              <li><span data-i18n="footer.facebook">Facebook</span></li>
             </ul>
           </section>
         </div>

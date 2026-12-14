@@ -6,21 +6,6 @@
     <title data-i18n="site.name">Good Mind Society</title>
     <link rel="stylesheet" href="/assets/css/main.css" />
     <script defer src="/assets/js/main.js"></script>
-    <style>
-      :root {
-        --hero-image-home: url("/assets/img/home-hero-media.jpg");
-      }
-
-      .page-home {
-        --hero-fill: #ffffff;
-      }
-
-      .page-home .hero__media {
-        background-image:
-          var(--hero-image-home),
-          linear-gradient(180deg, var(--hero-fill), var(--hero-fill));
-      }
-    </style>
   </head>
   <body class="page-home">
     <a class="skip-link" href="#main" data-i18n="common.skip_to_content">Skip to content</a>
@@ -38,12 +23,13 @@
           aria-controls="primary-nav"
           aria-expanded="false"
           data-nav-toggle
+          hidden
         >
           <span class="sr-only" data-i18n="common.menu_toggle">Toggle navigation</span>
           <span aria-hidden="true">☰</span>
         </button>
 
-        <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <nav id="primary-nav" class="site-nav" aria-label="Primary navigation" data-i18n="nav.primary" data-i18n-attr="aria-label">
           <ul class="nav-list">
             <li><a href="/" data-lang-link data-i18n="nav.home">Home</a></li>
             <li><a href="/about/" data-lang-link data-i18n="nav.about">About</a></li>
@@ -53,11 +39,11 @@
             <li><a class="nav__link" href="/blog/" data-lang-link data-i18n="nav.blog">Blog</a></li>
             <li class="language-control">
               <label for="language-select" data-i18n="nav.language">Language</label>
-              <select id="language-select" class="language-select" data-language-select aria-label="Language">
-                <option value="en" data-i18n="lang.en">Eng</option>
-                <option value="ko" data-i18n="lang.ko">Korean</option>
-                <option value="es" data-i18n="lang.es">Spanish</option>
-                <option value="zh" data-i18n="lang.zh">Chinese</option>
+              <select id="language-select" class="language-select" data-language-select>
+                <option value="en" data-i18n="lang.en">English</option>
+                <option value="ko" data-i18n="lang.ko">한국어</option>
+                <option value="es" data-i18n="lang.es">Español</option>
+                <option value="zh" data-i18n="lang.zh">简体中文</option>
               </select>
             </li>
           </ul>
@@ -65,7 +51,7 @@
       </div>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="hero">
         <div class="container hero__inner">
           <div class="hero__content stack reveal">
@@ -174,24 +160,25 @@
               <li><a href="/linkers/" data-lang-link data-i18n="nav.linkers">Linkers 2.0</a></li>
               <li><a href="/contact/" data-lang-link data-i18n="nav.contact">Contact</a></li>
               <li><a href="/get-involved/" data-lang-link data-i18n="nav.get_involved">Get Involved</a></li>
-              <li><a href="/blog/" data-lang-link data-i18n="blog.hero.title">Blog</a></li>
+              <li><a href="/blog/" data-lang-link data-i18n="nav.blog">Blog</a></li>
             </ul>
           </section>
 
           <section>
             <h2 class="footer-title" data-i18n="footer.legal">Legal</h2>
             <ul class="footer-links">
-              <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
-              <li><a href="#" data-i18n="footer.terms">Terms of Service</a></li>
+              <li><a href="/policies/#privacy" data-lang-link data-i18n="footer.privacy">Privacy Policy</a></li>
+              <li><a href="/policies/" data-lang-link data-i18n="policies.title">Site and software policies</a></li>
+              <li><a href="/policies/#terms" data-lang-link data-i18n="footer.terms">Terms of Use</a></li>
             </ul>
           </section>
 
           <section>
             <h2 class="footer-title" data-i18n="footer.social">SNS</h2>
             <ul class="footer-links">
-              <li><a href="#" data-i18n="footer.instagram">Instagram</a></li>
-              <li><a href="#" data-i18n="footer.youtube">YouTube</a></li>
-              <li><a href="#" data-i18n="footer.facebook">Facebook</a></li>
+              <li><span data-i18n="footer.instagram">Instagram</span></li>
+              <li><span data-i18n="footer.youtube">YouTube</span></li>
+              <li><span data-i18n="footer.facebook">Facebook</span></li>
             </ul>
           </section>
         </div>
@@ -202,21 +189,5 @@
         </p>
       </div>
     </footer>
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <script>
-      (function () {
-        if (!window.netlifyIdentity) return;
-
-        window.netlifyIdentity.on("init", function () {
-          if (window.location.hash && window.location.hash.includes("recovery_token")) {
-            window.netlifyIdentity.open();
-          }
-        });
-
-        if (window.location.hash && window.location.hash.includes("recovery_token")) {
-          window.netlifyIdentity.open();
-        }
-      })();
-    </script>
   </body>
 </html>

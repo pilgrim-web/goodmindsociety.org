@@ -1,0 +1,22 @@
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  (function () {
+    if (!window.netlifyIdentity) return;
+
+    window.netlifyIdentity.on("init", function () {
+      if (
+        window.location.hash &&
+        window.location.hash.includes("recovery_token")
+      ) {
+        window.netlifyIdentity.open();
+      }
+    });
+
+    if (
+      window.location.hash &&
+      window.location.hash.includes("recovery_token")
+    ) {
+      window.netlifyIdentity.open();
+    }
+  })();
+</script>

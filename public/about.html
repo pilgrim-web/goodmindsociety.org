@@ -1,387 +1,45 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>About</title>
-    <link rel="stylesheet" href="/assets/css/main.css" />
-    <script defer src="/assets/js/main.js"></script>
-    <style>
-      :root {
-        --hero-image-about: url("/assets/img/about-hero-media.jpg");
-      }
-
-      .page-about {
-        --hero-fill: #ffffff;
-      }
-
-      .page-about .hero__media {
-        background-image:
-          var(--hero-image-about),
-          linear-gradient(180deg, var(--hero-fill), var(--hero-fill));
-      }
-
-      .about-article {
-        padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(4rem, 7vw, 6rem);
-      }
-
-      .about-block {
-        display: grid;
-        grid-template-columns: 1.6fr 1fr;
-        gap: clamp(1.5rem, 3vw, 3rem);
-        align-items: stretch;
-        padding: clamp(2rem, 4vw, 3.25rem) 0;
-        border-top: 1px solid rgba(112, 112, 112, 0.25);
-      }
-
-      .about-block:first-child {
-        border-top: 0;
-        padding-top: 0;
-      }
-
-      .about-block__text {
-        max-width: 60ch;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 0.85rem;
-      }
-
-      .about-block__text h2 {
-        font-size: clamp(1.35rem, 2.2vw, 1.9rem);
-        line-height: 1.25;
-      }
-
-      .about-block__text p {
-        font-size: clamp(1rem, 1.25vw, 1.08rem);
-        line-height: 1.85;
-      }
-
-      .about-block__art {
-        display: flex;
-        align-items: stretch;
-      }
-
-      .about-block__art svg {
-        width: 100%;
-        height: 100%;
-        min-height: 220px;
-        display: block;
-      }
-
-      @media (max-width: 980px) {
-        .about-block {
-          grid-template-columns: 1.3fr 1fr;
-        }
-      }
-
-      @media (max-width: 740px) {
-        .about-article {
-          padding: 2.5rem 0 3.5rem;
-        }
-
-        .about-block {
-          grid-template-columns: 1fr;
-          gap: 1.1rem;
-          padding: 2rem 0;
-        }
-
-        .about-block__art {
-          order: 2;
-        }
-
-        .about-block__art svg {
-          min-height: 180px;
-        }
-      }
-    </style>
-  </head>
-  <body class="page-about">
-    <a class="skip-link" href="#main" data-i18n="common.skip_to_content">Skip to content</a>
-
-    <header class="site-header">
-      <div class="container site-header__inner">
-        <a class="brand" href="/" data-lang-link aria-label="Good Mind Society">
-          <span class="brand__mark" aria-hidden="true"></span>
-          <span data-i18n="site.name">Good Mind Society</span>
-        </a>
-
-        <button
-          type="button"
-          class="nav-toggle"
-          aria-controls="primary-nav"
-          aria-expanded="false"
-          data-nav-toggle
-        >
-          <span class="sr-only" data-i18n="common.menu_toggle">Toggle navigation</span>
-          <span aria-hidden="true">☰</span>
-        </button>
-
-        <nav id="primary-nav" class="site-nav" aria-label="Primary">
-          <ul class="nav-list">
-            <li><a href="/" data-lang-link data-i18n="nav.home">Home</a></li>
-            <li><a href="/about/" data-lang-link data-i18n="nav.about">About</a></li>
-            <li><a href="/linkers/" data-lang-link data-i18n="nav.linkers">Linkers 2.0</a></li>
-            <li><a href="/contact/" data-lang-link data-i18n="nav.contact">Contact</a></li>
-            <li><a href="/get-involved/" data-lang-link data-i18n="nav.get_involved">Get Involved</a></li>
-            <li><a class="nav__link" href="/blog/" data-lang-link data-i18n="nav.blog">Blog</a></li>
-            <li class="language-control">
-              <label for="language-select" data-i18n="nav.language">Language</label>
-              <select id="language-select" class="language-select" data-language-select aria-label="Language">
-                <option value="en" data-i18n="lang.en">Eng</option>
-                <option value="ko" data-i18n="lang.ko">Korean</option>
-                <option value="es" data-i18n="lang.es">Spanish</option>
-                <option value="zh" data-i18n="lang.zh">Chinese</option>
-              </select>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-
-    <main id="main">
-      <section class="hero">
-        <div class="container hero__inner">
-          <div class="hero__content stack reveal">
-            <h1>About</h1>
-            <p>Education is transformation—and dignity begins with access.</p>
-          </div>
-          <div
-            class="hero__media reveal"
-            role="img"
-            data-i18n="hero.common.media_label"
-            data-i18n-attr="aria-label|title"
-            aria-label="Hero media panel"
-          ></div>
-        </div>
-      </section>
-
-      <section class="about-article">
-        <div class="container">
-          <article class="about-block">
-            <div class="about-block__text">
-              <h2>Where I Started</h2>
-              <p>
-                I grew up without the privilege of timely education. Poverty limited not only resources but
-                opportunity, and the path that seems ordinary for many children often remained out of reach. Much of
-                my early life was shaped by isolation and quiet endurance, learning to keep moving even when no one
-                noticed. Those years taught me how easily a child's future can narrow before it has a fair chance to
-                open.
-              </p>
-            </div>
-            <div class="about-block__art" aria-hidden="true">
-              <svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid meet" focusable="false">
-                <line x1="70" y1="22" x2="70" y2="238" stroke="rgba(112, 112, 112, 0.78)" stroke-width="2"></line>
-                <rect
-                  x="94"
-                  y="34"
-                  width="172"
-                  height="54"
-                  fill="rgba(187, 250, 177, 0.2)"
-                  stroke="rgba(112, 112, 112, 0.62)"
-                  stroke-width="2"
-                ></rect>
-                <rect
-                  x="114"
-                  y="104"
-                  width="152"
-                  height="54"
-                  fill="none"
-                  stroke="rgba(112, 112, 112, 0.56)"
-                  stroke-width="2"
-                ></rect>
-                <rect
-                  x="134"
-                  y="174"
-                  width="132"
-                  height="54"
-                  fill="rgba(187, 250, 177, 0.14)"
-                  stroke="rgba(112, 112, 112, 0.56)"
-                  stroke-width="2"
-                ></rect>
-              </svg>
-            </div>
-          </article>
-
-          <article class="about-block">
-            <div class="about-block__text">
-              <h2>Education Changes a Person</h2>
-              <p>
-                Education, I have learned, is more than knowledge. It is transformation. It teaches a child not only
-                what to think, but how to think. It builds judgment, discipline, empathy, and courage. It shapes not
-                only intelligence, but character. In that sense, education is nothing short of a miracle, because it
-                changes not only what a person knows, but who a person becomes.
-              </p>
-            </div>
-            <div class="about-block__art" aria-hidden="true">
-              <svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid meet" focusable="false">
-                <rect
-                  x="74"
-                  y="62"
-                  width="168"
-                  height="136"
-                  fill="none"
-                  stroke="rgba(112, 112, 112, 0.78)"
-                  stroke-width="2"
-                ></rect>
-                <circle
-                  cx="192"
-                  cy="130"
-                  r="72"
-                  fill="rgba(187, 250, 177, 0.16)"
-                  stroke="rgba(112, 112, 112, 0.62)"
-                  stroke-width="2"
-                ></circle>
-                <line x1="34" y1="130" x2="286" y2="130" stroke="rgba(112, 112, 112, 0.52)" stroke-width="2"></line>
-              </svg>
-            </div>
-          </article>
-
-          <article class="about-block">
-            <div class="about-block__text">
-              <h2>Speed, Progress, and the Question We Miss</h2>
-              <p>
-                Meanwhile, the world moves at astonishing speed. From engines and aircraft to computers and artificial
-                intelligence, human progress accelerates through science, mathematics, and innovation. Technology
-                extends life, expands wealth, and reshapes economies. History feels less like a marathon and more like
-                a sprint. But somewhere along the way, we forgot two questions: How fast are we moving? And who is
-                falling behind?
-              </p>
-            </div>
-            <div class="about-block__art" aria-hidden="true">
-              <svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid meet" focusable="false">
-                <line x1="28" y1="202" x2="200" y2="36" stroke="rgba(112, 112, 112, 0.8)" stroke-width="2"></line>
-                <line x1="62" y1="230" x2="232" y2="66" stroke="rgba(112, 112, 112, 0.66)" stroke-width="2"></line>
-                <line x1="96" y1="230" x2="266" y2="98" stroke="rgba(112, 112, 112, 0.56)" stroke-width="2"></line>
-                <polygon
-                  points="210,36 286,36 286,112"
-                  fill="rgba(187, 250, 177, 0.16)"
-                  stroke="rgba(112, 112, 112, 0.62)"
-                  stroke-width="2"
-                ></polygon>
-              </svg>
-            </div>
-          </article>
-
-          <article class="about-block">
-            <div class="about-block__text">
-              <h2>Access Shapes Destiny</h2>
-              <p>
-                In this global race, the winners accumulate resources, capital, and influence. Yet many children begin
-                far behind the starting line, without access to stable education, technology, or opportunity. The
-                difference is not intelligence. It is access. And that difference shapes destiny. No one can rebalance
-                the world. But I can choose to change one life.
-              </p>
-            </div>
-            <div class="about-block__art" aria-hidden="true">
-              <svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid meet" focusable="false">
-                <rect
-                  x="48"
-                  y="34"
-                  width="224"
-                  height="192"
-                  fill="none"
-                  stroke="rgba(112, 112, 112, 0.76)"
-                  stroke-width="2"
-                ></rect>
-                <line x1="160" y1="34" x2="160" y2="226" stroke="rgba(112, 112, 112, 0.58)" stroke-width="2"></line>
-                <line x1="48" y1="130" x2="272" y2="130" stroke="rgba(112, 112, 112, 0.58)" stroke-width="2"></line>
-                <rect
-                  x="174"
-                  y="144"
-                  width="82"
-                  height="66"
-                  fill="rgba(187, 250, 177, 0.2)"
-                  stroke="rgba(112, 112, 112, 0.56)"
-                  stroke-width="2"
-                ></rect>
-              </svg>
-            </div>
-          </article>
-
-          <article class="about-block">
-            <div class="about-block__text">
-              <h2>Let's Go Together</h2>
-              <p>
-                If one child gains fair access to education, that child gains more than knowledge; they gain
-                confidence, mobility, and possibility. Helping one child is not a small act. It is a quiet form of
-                justice. This conviction did not come from theory. It came from memory, from knowing what it feels
-                like to begin behind. And so I hold onto one phrase: "Let's go together. Let's get this together."
-                Because true progress is never built alone. It is built when we refuse to move forward without looking
-                back.
-              </p>
-            </div>
-            <div class="about-block__art" aria-hidden="true">
-              <svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid meet" focusable="false">
-                <path
-                  d="M106 82 h68 v96 h-68 z M174 98 h74 v96 h-74 z"
-                  fill="none"
-                  stroke="rgba(112, 112, 112, 0.76)"
-                  stroke-width="2"
-                ></path>
-                <rect
-                  x="144"
-                  y="118"
-                  width="36"
-                  height="36"
-                  fill="rgba(187, 250, 177, 0.22)"
-                  stroke="rgba(112, 112, 112, 0.58)"
-                  stroke-width="2"
-                ></rect>
-                <line x1="84" y1="202" x2="266" y2="202" stroke="rgba(112, 112, 112, 0.52)" stroke-width="2"></line>
-              </svg>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <section>
-            <h2 class="footer-title" data-i18n="footer.info">Information</h2>
-            <p data-i18n="footer.mission">Cultivating good minds through education and service.</p>
-            <p>
-              <a href="/contact/" data-lang-link data-i18n="footer.email_label">Contact</a>
-            </p>
-          </section>
-
-          <section>
-            <h2 class="footer-title" data-i18n="footer.contents">Contents</h2>
-            <ul class="footer-links">
-              <li><a href="/" data-lang-link data-i18n="nav.home">Home</a></li>
-              <li><a href="/about/" data-lang-link data-i18n="nav.about">About</a></li>
-              <li><a href="/linkers/" data-lang-link data-i18n="nav.linkers">Linkers 2.0</a></li>
-              <li><a href="/contact/" data-lang-link data-i18n="nav.contact">Contact</a></li>
-              <li><a href="/get-involved/" data-lang-link data-i18n="nav.get_involved">Get Involved</a></li>
-              <li><a href="/blog/" data-lang-link data-i18n="blog.hero.title">Blog</a></li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 class="footer-title" data-i18n="footer.legal">Legal</h2>
-            <ul class="footer-links">
-              <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
-              <li><a href="#" data-i18n="footer.terms">Terms of Service</a></li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 class="footer-title" data-i18n="footer.social">SNS</h2>
-            <ul class="footer-links">
-              <li><a href="#" data-i18n="footer.instagram">Instagram</a></li>
-              <li><a href="#" data-i18n="footer.youtube">YouTube</a></li>
-              <li><a href="#" data-i18n="footer.facebook">Facebook</a></li>
-            </ul>
-          </section>
-        </div>
-
-        <p class="footer-bottom">
-          <span data-i18n="site.name">Good Mind Society</span>
-          <span data-i18n="footer.rights">All rights reserved.</span>
-        </p>
-      </div>
-    </footer>
-  </body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title data-i18n="who">Who we are</title><meta name="description" content="Good Mind Society began in California in 2021 with a goal of sharing knowledge for children’s education. We want children around the world who face labor exploitation to have the power to choose their own futures."><link rel="stylesheet" href="/assets/css/main.css"><script defer src="/assets/js/main.js"></script></head><body><a class="skip" href="#main"><span data-i18n="common.skip_to_content">Skip to main content</span></a><header><div class="wrap bar"><a class="brand" href="/" data-lang-link><svg width="44" height="42" viewBox="0 0 48 42" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="24" cy="12" r="6" fill="currentColor"/><path d="M24 3V0M14 6l-3-3M34 6l3-3M24 37Q18 26 3 25V14Q17 15 24 26Q31 15 45 14V25Q30 26 24 37V26M3 31Q15 32 21 39M45 31Q33 32 27 39"/></svg>Good Mind<br>Society</a><nav id="menu"><a class="" href="/about/" data-lang-link><span data-i18n="nav.about">About</span></a><a class="" href="/linkers/" data-lang-link><span data-i18n="journey">Our Journey</span></a><a class="" href="https://formaacademy.us/" >Forma Academy ↗</a><a class="" href="/blog/" data-lang-link><span data-i18n="stories">Stories</span></a><a class="" href="/get-involved/" data-lang-link><span data-i18n="nav.get_involved">Get Involved</span></a></nav><label class="language"><select data-language-select aria-label="Language"><option value="en">EN</option><option value="ko">한국어</option><option value="es">ES</option><option value="zh">中文</option></select></label><a class="btn" href="/get-involved/#give" data-lang-link><span data-i18n="nav.donate">Donate</span></a><button data-nav-toggle aria-expanded="false" aria-controls="menu" aria-label="Menu">☰</button></div></header><main id="main"><section class="" ><div class="wrap"><div class="split"><div><div class="label">California · 2021</div><h1><span data-i18n="who">Who we are</span></h1><p><span data-i18n="intro">Good Mind Society began in California in 2021 with a goal of sharing knowledge for children’s education. We want children around the world who face labor exploitation to have the power to choose their own futures.</span></p><p><span data-i18n="vision">Our ambition is to make the world’s knowledge available to everyone. We are learning how to turn information into lessons people can understand, explore, and share in their own language.</span></p></div><div><img loading="lazy" src="/assets/img/home-hero-media.jpg" alt=""></div></div></div></section><section class="sage" ><div class="wrap"><div class="reading"><div class="label"><span data-i18n="letter">A letter from our founder</span></div><blockquote>“<span data-i18n="quote">No one can rebalance the world. But I can choose to change one life.</span>”</blockquote><details><summary><span data-i18n="letter">A letter from our founder</span> · English</summary><div lang="en"><h3>Where I Started</h3>
+<p>
+  I grew up without the privilege of timely education. Poverty limited not only
+  resources but opportunity, and the path that seems ordinary for many children
+  often remained out of reach. Much of my early life was shaped by isolation and
+  quiet endurance, learning to keep moving even when no one noticed. Those years
+  taught me how easily a child's future can narrow before it has a fair chance
+  to open.
+</p>
+<h3>Education Changes a Person</h3>
+<p>
+  Education, I have learned, is more than knowledge. It is transformation. It
+  teaches a child not only what to think, but how to think. It builds judgment,
+  discipline, empathy, and courage. It shapes not only intelligence, but
+  character. In that sense, education is nothing short of a miracle, because it
+  changes not only what a person knows, but who a person becomes.
+</p>
+<h3>Speed, Progress, and the Question We Miss</h3>
+<p>
+  Meanwhile, the world moves at astonishing speed. From engines and aircraft to
+  computers and artificial intelligence, human progress accelerates through
+  science, mathematics, and innovation. Technology extends life, expands wealth,
+  and reshapes economies. History feels less like a marathon and more like a
+  sprint. But somewhere along the way, we forgot two questions: How fast are we
+  moving? And who is falling behind?
+</p>
+<h3>Access Shapes Destiny</h3>
+<p>
+  In this global race, the winners accumulate resources, capital, and influence.
+  Yet many children begin far behind the starting line, without access to stable
+  education, technology, or opportunity. The difference is not intelligence. It
+  is access. And that difference shapes destiny. No one can rebalance the world.
+  But I can choose to change one life.
+</p>
+<h3>Let's Go Together</h3>
+<p>
+  If one child gains fair access to education, that child gains more than
+  knowledge; they gain confidence, mobility, and possibility. Helping one child
+  is not a small act. It is a quiet form of justice. This conviction did not
+  come from theory. It came from memory, from knowing what it feels like to
+  begin behind. And so I hold onto one phrase: "Let's go together. Let's get
+  this together." Because true progress is never built alone. It is built when
+  we refuse to move forward without looking back.
+</p>
+</div></details></div></div></section><section class="" ><div class="wrap"><div class="split"><div><div class="label">Linkers</div><h2><span data-i18n="declaration">We are people who connect.</span></h2></div><div><p><span data-i18n="connection">Sometimes a door opens because of someone in your family, someone from your hometown, or someone you went to school with. Sometimes it takes money just to reach that door. We want to share what we know and what we have with anyone worn down by facing those barriers alone. That’s why we call ourselves Linkers.</span></p><a class="underline arrow" href="/linkers/" data-lang-link><span data-i18n="journey">Our Journey</span></a></div></div></div></section></main><footer><div class="wrap"><div class="bar"><a class="brand" href="/" data-lang-link><svg width="44" height="42" viewBox="0 0 48 42" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="24" cy="12" r="6" fill="currentColor"/><path d="M24 3V0M14 6l-3-3M34 6l3-3M24 37Q18 26 3 25V14Q17 15 24 26Q31 15 45 14V25Q30 26 24 37V26M3 31Q15 32 21 39M45 31Q33 32 27 39"/></svg>Good Mind<br>Society</a><div class="links"><a class="" href="/about/" data-lang-link><span data-i18n="nav.about">About</span></a><a class="" href="/linkers/" data-lang-link><span data-i18n="journey">Our Journey</span></a><a class="" href="https://formaacademy.us/" >Forma Academy ↗</a><a class="" href="/blog/" data-lang-link><span data-i18n="stories">Stories</span></a><a class="" href="/get-involved/" data-lang-link><span data-i18n="nav.get_involved">Get Involved</span></a><a class="" href="/contact/" data-lang-link><span data-i18n="nav.contact">Contact</span></a></div></div><div class="bar bottom">© 2026 Good Mind Society <a href="mailto:pilgrimbird@gmail.com">pilgrimbird@gmail.com</a></div></div></footer></body></html>

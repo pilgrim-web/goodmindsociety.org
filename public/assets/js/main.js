@@ -371,3 +371,9 @@
     });
   });
 })();
+
+const slider = document.querySelector('.demo input');
+slider?.addEventListener('input', () => {
+  document.querySelector('.demo output').value = slider.value;
+  document.querySelector('#curve').setAttribute('transform', `translate(${180 + 30 * slider.value} 150)`);
+});

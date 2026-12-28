@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-blog-index.mjs",
-    "dev": "echo 'No local dev server configured. Open files directly or use Netlify CLI if desired.'"
+    "build": "node scripts/build-blog-index.mjs && node scripts/site.mjs",
+    "dev": "npm run build && node scripts/dev.mjs"
   },
   "engines": {
     "node": ">=18"

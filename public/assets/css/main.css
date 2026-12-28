@@ -507,3 +507,72 @@ html[lang="es"] .hero h1 {
   height: 7px;
   border-radius: 50%;
 }
+.portfolio {
+  row-gap: 42px;
+}
+.feature + .feature {
+  border-top: 1px solid #ffffff30;
+}
+.feature#book {
+  background: #214a40;
+}
+.scripture {
+  text-align: left;
+  padding: clamp(24px, 3vw, 54px);
+}
+.scripture .label {
+  color: #526c5b;
+}
+.scripture h3 {
+  font-size: clamp(25px, 3vw, 44px);
+}
+.scripture > p {
+  font: italic 22px/1.5 var(--serif);
+  margin: 12px 0 30px;
+}
+.scripture details {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.scripture summary {
+  font-weight: 400;
+}
+.scripture strong {
+  font: 600 20px var(--serif);
+}
+.developing svg {
+  max-width: 420px;
+  margin: 0 auto 22px;
+}
+.offline-intro {
+  margin-top: 36px;
+  padding: 30px 0 0;
+  border-top: 1px solid #95ad9f;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 6%;
+  align-items: center;
+}
+.offline-intro p {
+  margin: 0;
+  font-size: 17px;
+}
+.offline-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--mint);
+  margin: 0 0 28px;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff40;
+}
+.offline-note svg {
+  width: 23px;
+  flex: none;
+}
+@media (max-width: 760px) {
+  .offline-intro {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

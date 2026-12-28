@@ -478,3 +478,32 @@ html[lang="es"] .hero h1 {
     font-size: 9.6vw;
   }
 }
+.portfolio article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.portfolio svg {
+  width: 52px;
+  margin: 4px 0 24px;
+}
+.portfolio p {
+  flex: 1;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #efe3c9;
+  color: #674817;
+  padding: 6px 15px;
+  border-radius: 22px;
+  font-size: 14px;
+}
+.status:before {
+  content: "";
+  background: #a06b20;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}

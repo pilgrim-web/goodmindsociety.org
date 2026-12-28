@@ -23,6 +23,11 @@
   status = 200
 
 [[redirects]]
+  from = "/en/projects/*"
+  to = "/projects.html"
+  status = 200
+
+[[redirects]]
   from = "/en/linkers/*"
   to = "/linkers.html"
   status = 200
@@ -57,6 +62,11 @@
 [[redirects]]
   from = "/ko/about/*"
   to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/ko/projects/*"
+  to = "/projects.html"
   status = 200
 
 [[redirects]]
@@ -97,6 +107,11 @@
   status = 200
 
 [[redirects]]
+  from = "/es/projects/*"
+  to = "/projects.html"
+  status = 200
+
+[[redirects]]
   from = "/es/linkers/*"
   to = "/linkers.html"
   status = 200
@@ -131,6 +146,11 @@
 [[redirects]]
   from = "/zh/about/*"
   to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/zh/projects/*"
+  to = "/projects.html"
   status = 200
 
 [[redirects]]

@@ -59,7 +59,13 @@
     "launch": "Our first project",
     "progress": "We are just getting started. As Forma Academy grows, we plan to share stories from learners and show how their experiences shape our lessons.",
     "declaration": "We are people who connect.",
-    "connection": "Sometimes a door opens because of someone in your family, someone from your hometown, or someone you went to school with. Sometimes it takes money just to reach that door. We want to share what we know and what we have with anyone worn down by facing those barriers alone. That’s why we call ourselves Linkers."
+    "connection": "Sometimes a door opens because of someone in your family, someone from your hometown, or someone you went to school with. Sometimes it takes money just to reach that door. We want to share what we know and what we have with anyone worn down by facing those barriers alone. That’s why we call ourselves Linkers.",
+    "projects": "Projects",
+    "connect": "Linkers connects people who want to learn with those who have knowledge to share. That idea came to life through Forma Academy.",
+    "bible": "Read the Bible in multiple languages, compare translations with the original text, look up words, and keep notes as you read.",
+    "readBible": "Read the Bible",
+    "working": "In development",
+    "mapIntro": "We’re working on Good Mind Map, our next project."
   },
   "ko": {
     "site.name": "굿 마인드 소사이어티",
@@ -121,7 +127,13 @@
     "launch": "첫 실행 프로젝트",
     "progress": "이제 Forma Academy로 첫발을 내디뎠습니다. 앞으로 학습자들이 어떤 경험을 했는지, 그 경험을 바탕으로 수업을 어떻게 바꿨는지 전하겠습니다.",
     "declaration": "우리는 연결하는 사람들입니다.",
-    "connection": "어떤 문은 가족이나 고향, 학교를 통해 알게 된 사람이 있어야 열립니다. 때로는 돈이 있어야 그 문 앞에라도 설 수 있습니다. 그렇게 기댈 곳 없이 혼자 애쓰다 지친 누구에게나 우리가 아는 것과 가진 것을 나누고 싶습니다. 우리가 스스로를 Linkers라고 부르는 이유입니다."
+    "connection": "어떤 문은 가족이나 고향, 학교를 통해 알게 된 사람이 있어야 열립니다. 때로는 돈이 있어야 그 문 앞에라도 설 수 있습니다. 그렇게 기댈 곳 없이 혼자 애쓰다 지친 누구에게나 우리가 아는 것과 가진 것을 나누고 싶습니다. 우리가 스스로를 Linkers라고 부르는 이유입니다.",
+    "projects": "프로젝트",
+    "connect": "배우고 싶은 사람과 지식을 나누고 싶은 사람을 잇습니다. 이 구상을 처음 실현한 곳이 Forma Academy입니다.",
+    "bible": "여러 언어로 성경을 읽고 원문과 번역을 나란히 비교해 보세요. 단어의 뜻을 찾아보고 읽으며 떠오른 생각을 노트에 남길 수 있습니다.",
+    "readBible": "성경 읽기",
+    "working": "작업 중",
+    "mapIntro": "다음 프로젝트인 Good Mind Map을 만들고 있습니다."
   },
   "es": {
     "site.name": "Good Mind Society",
@@ -183,7 +195,13 @@
     "launch": "Nuestro primer proyecto",
     "progress": "Acabamos de empezar. A medida que crezca Forma Academy, queremos compartir las experiencias de los estudiantes y contar cómo nos ayudan a mejorar las clases.",
     "declaration": "Somos quienes conectan.",
-    "connection": "A veces una puerta se abre gracias a un familiar, a alguien de tu pueblo o a un compañero de escuela. A veces hace falta dinero hasta para llegar a esa puerta. Queremos compartir lo que sabemos y lo que tenemos con quienes se han agotado de luchar a solas. Por eso nos llamamos Linkers."
+    "connection": "A veces una puerta se abre gracias a un familiar, a alguien de tu pueblo o a un compañero de escuela. A veces hace falta dinero hasta para llegar a esa puerta. Queremos compartir lo que sabemos y lo que tenemos con quienes se han agotado de luchar a solas. Por eso nos llamamos Linkers.",
+    "projects": "Proyectos",
+    "connect": "Linkers une a quienes quieren aprender con quienes desean compartir lo que saben. La idea tomó forma en Forma Academy.",
+    "bible": "Lee la Biblia en varios idiomas, compara las traducciones con el texto original, consulta palabras y toma notas.",
+    "readBible": "Leer la Biblia",
+    "working": "En desarrollo",
+    "mapIntro": "Estamos preparando nuestro próximo proyecto, Good Mind Map."
   },
   "zh": {
     "site.name": "Good Mind Society",
@@ -245,6 +263,12 @@
     "launch": "首个落地项目",
     "progress": "我们才刚刚起步。随着 Forma Academy 的发展，我们计划分享学习者的经历，以及这些经历如何帮助我们改进课程。",
     "declaration": "我们是连接者。",
-    "connection": "有些门，要靠亲戚、老乡或校友的引荐才能打开。有时，连走到门前都需要钱。那些无人可依、独自打拼到筋疲力尽的人，都是我们想与之分享所知、所有的人。这就是我们称自己为 Linkers 的原因。"
+    "connection": "有些门，要靠亲戚、老乡或校友的引荐才能打开。有时，连走到门前都需要钱。那些无人可依、独自打拼到筋疲力尽的人，都是我们想与之分享所知、所有的人。这就是我们称自己为 Linkers 的原因。",
+    "projects": "项目",
+    "connect": "Linkers 连接渴望学习的人和愿意分享知识的人。这个构想在 Forma Academy 首次成为现实。",
+    "bible": "用多种语言阅读圣经，对照原文与译本，查询词义并记录阅读心得。",
+    "readBible": "阅读圣经",
+    "working": "开发中",
+    "mapIntro": "我们正在开发下一个项目 Good Mind Map。"
   }
 }

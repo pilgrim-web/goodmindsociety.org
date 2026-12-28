@@ -9,7 +9,7 @@ const link = (path, key, cls = "") =>
 const brand = `<a class="brand" href="/" data-lang-link><svg width="44" height="42" viewBox="0 0 48 42" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="24" cy="12" r="6" fill="currentColor"/><path d="M24 3V0M14 6l-3-3M34 6l3-3M24 37Q18 26 3 25V14Q17 15 24 26Q31 15 45 14V25Q30 26 24 37V26M3 31Q15 32 21 39M45 31Q33 32 27 39"/></svg>Good Mind<br>Society</a>`;
 const nav =
   link("/about/", "nav.about") +
-  link("/linkers/", "journey") +
+  link("/projects/", "projects") +
   link(academy, "Forma Academy") +
   link("/blog/", "stories") +
   link("/get-involved/", "nav.get_involved");
@@ -61,6 +61,40 @@ const project = section(
   ),
   "forest",
 );
+const portfolio = (full = false) => {
+  const cards = [
+    [
+      "Linkers",
+      "connect",
+      '<path d="M24 31l-4 4a9 9 0 0 1-13-13l9-9a9 9 0 0 1 13 0M24 17l4-4a9 9 0 0 1 13 13l-9 9a9 9 0 0 1-13 0M16 32l16-16"/>',
+      link("/linkers/", "journey", "underline arrow"),
+    ],
+    [
+      "The Book I Love",
+      "bible",
+      '<path d="M24 13Q14 6 4 10v28q10-4 20 3 10-7 20-3V10Q34 6 24 13v28M34 6v16l3-3 3 3V6z"/>',
+      link("https://thebookilove.org/", "readBible", "underline"),
+    ],
+    [
+      "Good Mind Map",
+      "mapIntro",
+      '<path d="M3 12l14-6 14 6 14-6v30l-14 6-14-6-14 6zM17 6v30m14-24v30"/><circle cx="24" cy="23" r="3"/>',
+      '<span class="status">' + t("working") + "</span>",
+    ],
+  ];
+  return section(
+    head("projects", full ? "h1" : "h2") +
+      '<div class="timeline portfolio">' +
+      cards
+        .map(
+          ([name, desc, art, action]) =>
+            `<article><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${art}</svg>${head(name, "h3")}${p(desc)}${action}</article>`,
+        )
+        .join("") +
+      "</div>",
+    "sage",
+  );
+};
 const values = section(split(head("values"), p("belief")), "values");
 const posts = "<div data-blog-list></div>";
 const join = section(
@@ -75,7 +109,7 @@ page(
   "site.name",
   hero +
     intro +
-    history() +
+    portfolio() +
     project +
     values +
     section(head("stories") + posts) +
@@ -101,6 +135,7 @@ page(
       ),
     ),
 );
+page("projects", "projects", portfolio(true) + project + join);
 page(
   "linkers",
   "journey",
